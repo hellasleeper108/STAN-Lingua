@@ -1,0 +1,10 @@
+{
+  "rewrite": {
+    "enabled": false,
+    "ollama_url": "http://localhost:11434",
+    "model": "phi3:mini",
+    "timeout": 30,
+    "languages": ["ja", "ko"],
+    "tone": "polite"
+  }
+}

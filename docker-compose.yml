@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  stan-lingua:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stan-lingua
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount glossary.json for easy updates without rebuild
+      - ./glossary.json:/app/glossary.json:ro
+
+      # Mount config.json for runtime configuration
+      - ./config.json:/app/config.json:ro
+
+      # Persistent model cache to avoid re-downloading on restart
+      - models_cache:/models
+
+      # Persistent translation cache database
+      - ./translation_cache.db:/app/translation_cache.db
+    environment:
+      # Hugging Face model cache directory
+      - TRANSFORMERS_CACHE=/models
+      - HF_HOME=/models
+
+      # Optional: Hugging Face token for private models
+      # - HF_TOKEN=${HF_TOKEN}
+
+      # Log level
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: Ollama service for rewrite functionality
+  ollama:
+    image: ollama/ollama:latest
+    container_name: stan-lingua-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # Uncomment if you have GPU support
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  # Named volume for Hugging Face models (persistent across container restarts)
+  models_cache:
+    driver: local
+
+  # Named volume for Ollama models
+  ollama_data:
+    driver: local
+
+networks:
+  default:
+    name: stan-lingua-network

@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "API": "API (Application Programming Interface)",
+    "GPU": "GPU",
+    "CPU": "CPU",
+    "ML": "Machine Learning",
+    "AI": "Artificial Intelligence"
+  },
+  "post": {
+    "GPU": "GPU（ジーピーユー）",
+    "API": "API（エーピーアイ）",
+    "machine learning": "機械学習",
+    "artificial intelligence": "人工知能"
+  }
+}

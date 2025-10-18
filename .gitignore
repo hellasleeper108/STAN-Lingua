@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+.conda/
+
+# Package management
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.pydevproject
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+.hypothesis/
+
+# Models and cache (large files)
+models/
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# Translation cache database
+translation_cache.db
+translation_cache.db-journal
+*.db
+*.db-journal
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
